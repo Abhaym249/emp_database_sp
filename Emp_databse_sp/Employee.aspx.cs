@@ -48,10 +48,36 @@ namespace Emp_databse_sp
 
         protected void Button4_Click(object sender, EventArgs e)
         {
-            SqlCommand cmd = new SqlCommand("dispamp", con);
+            SqlCommand cmd = new SqlCommand("dispemp", con);
             cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Connection = con;
+            SqlDataReader dr;
+            dr = cmd.ExecuteReader();
+            ListBox1.DataTextField = "emp_name";
+            ListBox1.DataValueField = "emp_no";
+            ListBox1.DataSource = dr;
+            ListBox1.DataBind();
+            dr.Close();
+            cmd.Dispose();
+        }
 
+        protected void ListBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            SqlCommand cmd = new SqlCommand("Findemp", con);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@eno", ListBox1.SelectedItem.Value);   
+            SqlDataReader dr = cmd.ExecuteReader();
+            if(dr.HasRows)
+            {
+                dr.Read();
+                TextBox1.Text = dr["emp_no"].ToString();
+                TextBox2.Text = dr["emp_name"].ToString();
+                TextBox3.Text = dr["emp_address"].ToString();
+                TextBox4.Text = dr["emp_salary"].ToString();
 
+            }
+            dr.Close();
+            cmd.Dispose();
         }
     }
 }
