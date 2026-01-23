@@ -29,8 +29,8 @@
             <br />
         </div>
         <asp:Button ID="Button1" runat="server" Font-Bold="True" Font-Italic="True" Font-Size="13pt" ForeColor="#0066FF" OnClick="Button1_Click" Text="Save" />
-        <asp:Button ID="Button2" runat="server" Font-Bold="True" Font-Italic="True" Font-Size="13pt" ForeColor="Red" Text="Update" />
-        <asp:Button ID="Button3" runat="server" Font-Bold="True" Font-Italic="True" Font-Size="13pt" ForeColor="#00CC66" Text="Delete" />
+        <asp:Button ID="Button2" runat="server" Font-Bold="True" Font-Italic="True" Font-Size="13pt" ForeColor="Red" Text="Update" OnClick="Button2_Click" />
+        <asp:Button ID="Button3" runat="server" Font-Bold="True" Font-Italic="True" Font-Size="13pt" ForeColor="#00CC66" Text="Delete" OnClick="Button3_Click" />
         <asp:Button ID="Button4" runat="server" Font-Bold="True" Font-Italic="True" Font-Size="13pt" ForeColor="#9900CC" OnClick="Button4_Click" Text="Display" />
     </form>
 </body>

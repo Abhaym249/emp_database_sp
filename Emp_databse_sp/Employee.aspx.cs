@@ -20,33 +20,50 @@ namespace Emp_databse_sp
             {
                 con.Open();
             }
+            if (Page.IsPostBack==false)
+            {
+                Disprec();
+            }
+
+
+
         }
 
         protected void Button1_Click(object sender, EventArgs e)
         {
             SqlCommand cmd = new SqlCommand();
-            cmd.CommandText ="insamp";
+            cmd.CommandText = "insamp";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Connection = con;
-            cmd.Parameters.AddWithValue("@eno",TextBox1.Text);
-            cmd.Parameters.AddWithValue("@ename",TextBox2.Text);
-            cmd.Parameters.AddWithValue("@ea",TextBox3.Text);
+            cmd.Parameters.AddWithValue("@eno", TextBox1.Text);
+            cmd.Parameters.AddWithValue("@ename", TextBox2.Text);
+            cmd.Parameters.AddWithValue("@ea", TextBox3.Text);
             cmd.Parameters.AddWithValue("@esal", TextBox4.Text);
-            cmd.Parameters.AddWithValue("@ephone",TextBox5.Text);
+            cmd.Parameters.AddWithValue("@ephone", TextBox5.Text);
             cmd.ExecuteNonQuery();
             cmd.Dispose();
 
+            Clear_rec();
+            Disprec();
+
+        }
+
+        private void Clear_rec()
+        {
             TextBox1.Text = string.Empty;
-            TextBox2.Text = string.Empty;   
+            TextBox2.Text = string.Empty;
             TextBox3.Text = string.Empty;
             TextBox4.Text = string.Empty;
             TextBox5.Text = string.Empty;
             TextBox1.Focus();
-
-
         }
 
         protected void Button4_Click(object sender, EventArgs e)
+        {
+            Disprec();
+        }
+
+        private void Disprec()
         {
             SqlCommand cmd = new SqlCommand("dispemp", con);
             cmd.CommandType = CommandType.StoredProcedure;
@@ -78,6 +95,32 @@ namespace Emp_databse_sp
             }
             dr.Close();
             cmd.Dispose();
+        }
+
+        protected void Button2_Click(object sender, EventArgs e)
+        {
+            SqlCommand cmd = new SqlCommand("updemp", con);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@eno", TextBox1.Text);
+            cmd.Parameters.AddWithValue("@ename", TextBox2.Text);
+            cmd.Parameters.AddWithValue("@ea", TextBox3.Text);
+            cmd.Parameters.AddWithValue("@esal", TextBox4.Text);
+            cmd.Parameters.AddWithValue("@ephone", TextBox5.Text);
+            cmd.ExecuteNonQuery();
+            cmd.Dispose();
+            Disprec();
+            Clear_rec();
+        }
+
+        protected void Button3_Click(object sender, EventArgs e)
+        {
+            SqlCommand cmd = new SqlCommand("delemp", con);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@eno", TextBox1.Text);
+            cmd.ExecuteNonQuery();
+            cmd.Dispose();
+            Disprec();
+            Clear_rec();
         }
     }
 }
